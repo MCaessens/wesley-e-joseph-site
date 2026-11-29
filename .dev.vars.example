@@ -1,0 +1,4 @@
+# Copy to .dev.vars for `npm run preview:cf` (never commit .dev.vars).
+# Cloudflare's Turnstile test secret: always passes, pairs with the test site key
+# the newsletter page uses when PUBLIC_TURNSTILE_SITE_KEY is not set.
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
