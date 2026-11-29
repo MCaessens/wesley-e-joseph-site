@@ -1,0 +1,60 @@
+---
+import { Icon } from 'astro-icon/components';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+
+// Turnstile site key (public). Locally it falls back to Cloudflare's test key, which
+// always passes; a build on Cloudflare Pages (CF_PAGES=1) must have the real one.
+const TURNSTILE_TEST_KEY = '1x00000000000000000000AA';
+const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+if (!turnstileKey && process.env.CF_PAGES) {
+  throw new Error('PUBLIC_TURNSTILE_SITE_KEY is not set for this Cloudflare Pages build.');
+}
+---
+<Base
+  title="Newsletter | Wesley E. Joseph"
+  description="Sign up to the &quot;Author through the seasons&quot; newsletter by Wesley E. Joseph: news, writing advice, book recommendations, pet shenanigans, and more."
+  active="newsletter"
+  hideNewsletterBand
+>
+  <PageHero
+    eyebrow="Newsletter"
+    title={'Sign up to my "Author through the seasons" newsletter!'}
+    lead="Subscribe to receive a monthly newsletter with news, writing advice, book recommendations, pet shenanigans, and more."
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="form-card narrow">
+        <noscript>
+          <p class="form-msg err">Signing up needs JavaScript. You can also e-mail <a href="mailto:author@wesleyejoseph.com">author@wesleyejoseph.com</a> to be added.</p>
+        </noscript>
+
+        <div class="form-summary" id="form-summary" role="alert" tabindex="-1" hidden></div>
+
+        <form id="signupform" action="/api/sign-up" method="post" novalidate>
+          <div class="field">
+            <label for="f-email">E-mail address <span class="req-mark" aria-hidden="true">*</span></label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required aria-required="true" aria-describedby="err-email" />
+            <p class="field-err" id="err-email" hidden></p>
+          </div>
+
+          <div class="field">
+            <div class="cf-turnstile" data-sitekey={turnstileKey || TURNSTILE_TEST_KEY} data-theme="auto" data-response-field-name="turnstile"></div>
+          </div>
+
+          <div class="hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+
+          <p class="form-note">You can unsubscribe at any time with the link in every newsletter. Read how your e-mail address is handled in the <a href="/privacy">privacy policy</a>.</p>
+
+          <div class="form-foot">
+            <button class="btn" id="sendbtn" type="submit"><Icon name="material-symbols:mark-email-read-outline" class="icon" />Sign up</button>
+            <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</Base>

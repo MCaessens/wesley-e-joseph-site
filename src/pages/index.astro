@@ -1,0 +1,72 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import Base from '../layouts/Base.astro';
+import portrait from '../assets/author/wesley.png';
+import { AUTHOR, BOOKS, TWITCH } from '../data/site';
+
+const featured = BOOKS[0];
+---
+<Base
+  title="Wesley E. Joseph | Author of young adult fantasy"
+  description="Wesley E. Joseph is a Flemish author of young adult fantasy, writer of Owlbound by Winter's Beak, and streams the writing of his novels on Twitch."
+  active="about"
+>
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-text">
+        <p class="eyebrow">Author</p>
+        <h1>{AUTHOR.name}</h1>
+        <p>
+          Wesley E. Joseph (he/him/they/them) is a bisexual author and was born in the Flemish part of Belgium, in 1996.
+        </p>
+        <p>
+          When he's not watching a TV-show, a film, playing Dungeons &amp; Dragons, completing a game, walking his dog,
+          cuddling his cat, or reading books—preferably science fiction and/or fantasy—you can find him streaming on
+          Twitch, writing his novels.
+        </p>
+        <p>
+          On <a href={TWITCH} target="_blank" rel="noopener">Twitch</a>, he shares his passion for creating worlds and
+          characters with their lovely online community. He's a social media and community manager for a game developer
+          by day, and a creator of magical worlds and characters by night. His first novel releases in September 2024.
+        </p>
+        <div class="actions">
+          <a class="btn" href="/books"><Icon name="material-symbols:menu-book-outline" class="icon" />Discover the books</a>
+          <a class="btn btn-outline" href={TWITCH} target="_blank" rel="noopener"><Icon name="mdi:twitch" class="icon" />Watch on Twitch</a>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <Image
+          src={portrait}
+          width={960}
+          alt="Wesley E. Joseph, with curly red hair and round glasses, in front of a wall of colourful game art."
+          widths={[360, 540, 720, 960]}
+          sizes="(max-width: 860px) 90vw, 460px"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="featured-h">
+    <div class="wrap featured">
+      <a class="featured-cover" href={featured.link} target="_blank" rel="noopener">
+        <Image src={featured.cover} alt={featured.coverAlt} width={560} widths={[280, 420, 560]} sizes="(max-width: 720px) 60vw, 280px" />
+      </a>
+      <div>
+        <p class="eyebrow">Debut novel</p>
+        <h2 id="featured-h">{featured.title}</h2>
+        <ul class="tags">
+          <li>{featured.genre}</li>
+          <li>{featured.release}</li>
+        </ul>
+        <p>{featured.description[0]}</p>
+        <div class="actions">
+          <a class="btn" href={featured.link} target="_blank" rel="noopener"><Icon name="material-symbols:open-in-new" class="icon" />Find Owlbound</a>
+          <a class="more" href="/books">All books <Icon name="material-symbols:arrow-forward" class="icon" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
