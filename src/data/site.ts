@@ -10,7 +10,7 @@ export const AUTHOR = {
 };
 
 // The mailing service that holds the newsletter list. Named in the privacy policy.
-export const NEWSLETTER_SERVICE = 'TODO';
+export const NEWSLETTER_SERVICE = 'Twilio SendGrid';
 
 export type NavKey = '' | 'about' | 'books' | 'newsletter' | 'contact' | 'privacy' | 'cookies';
 

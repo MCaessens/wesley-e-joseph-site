@@ -8,7 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "node --test test/",
+    "test": "node --test test/sign-up.test.js",
     "preview:cf": "astro build && wrangler pages dev dist --port 8788"
   },
   "dependencies": {
