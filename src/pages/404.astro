@@ -1,0 +1,14 @@
+---
+import { Icon } from 'astro-icon/components';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+---
+<Base title="Page not found | Wesley E. Joseph" description="This page does not exist (anymore)." noindex>
+  <PageHero title="Page not found" lead="This page does not exist (anymore). Perhaps one of these links will help.">
+    <div class="actions">
+      <a class="btn" href="/"><Icon name="material-symbols:home-outline" class="icon" />Home</a>
+      <a class="btn btn-outline" href="/books">Books</a>
+      <a class="btn btn-outline" href="/contact">Contact</a>
+    </div>
+  </PageHero>
+</Base>

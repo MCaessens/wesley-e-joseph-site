@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { BOOKS } from '../data/site';
+---
+<Base
+  title="Books | Wesley E. Joseph"
+  description="The novels of Wesley E. Joseph: Owlbound by Winter's Beak, Owlbound #2 and Project Inkblood."
+  active="books"
+>
+  <PageHero title="Books" />
+
+  <section class="section">
+    <div class="wrap">
+      <ul class="books">
+        {BOOKS.map((book) => (
+          <li class="book" id={book.slug}>
+            <div class="book-cover">
+              {book.link ? (
+                <a href={book.link} target="_blank" rel="noopener">
+                  <Image src={book.cover} alt={book.coverAlt} width={480} widths={[240, 360, 480]} sizes="(max-width: 720px) 60vw, 240px" />
+                </a>
+              ) : (
+                <Image src={book.cover} alt={book.coverAlt} width={480} widths={[240, 360, 480]} sizes="(max-width: 720px) 60vw, 240px" />
+              )}
+            </div>
+            <div class="book-body">
+              <h2>{book.title}</h2>
+              <ul class="tags">
+                <li>{book.genre}</li>
+                <li>{book.release}</li>
+              </ul>
+              {book.description.map((paragraph) => <p>{paragraph}</p>)}
+              {book.link && (
+                <a class="btn" href={book.link} target="_blank" rel="noopener">
+                  <Icon name="material-symbols:open-in-new" class="icon" />Find {book.title.split(' by ')[0]}
+                </a>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

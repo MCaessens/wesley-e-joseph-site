@@ -1,0 +1,126 @@
+---
+import { Icon } from 'astro-icon/components';
+import CookieBanner from '@mcaessens/cookie-consent/CookieBanner.astro';
+import type { CookieCategory } from '@mcaessens/cookie-consent';
+import { AUTHOR, NAV, LEGAL, SOCIALS, type NavKey } from '../data/site';
+import '@fontsource/cinzel/400.css';
+import '@fontsource/cinzel/700.css';
+import '@fontsource/cinzel-decorative/700.css';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  active?: NavKey;
+  noindex?: boolean;
+  /** Hide the newsletter band above the footer (on the newsletter page itself). */
+  hideNewsletterBand?: boolean;
+}
+const { title, description, active = '', noindex = false, hideNewsletterBand = false } = Astro.props;
+const year = new Date().getFullYear();
+const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), Astro.site).href;
+// The site sets no cookies that need consent (see /cookies). Add a category
+// here, e.g. { key: 'analytics', label: 'Statistics' }, once it does.
+const COOKIE_CATEGORIES: CookieCategory[] = [];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex,follow' : 'index,follow'} />
+    <link rel="canonical" href={canonical} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f7f5f1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1620" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:site_name" content={AUTHOR.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline src="/theme.js"></script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site">
+      <div class="wrap site-in">
+        <a class="brand" href="/">{AUTHOR.name}</a>
+        <nav class="menu" id="menu" aria-label="Main menu">
+          <ul>
+            {NAV.map((n) => (
+              <li><a href={n.href} aria-current={n.key === active ? 'page' : undefined}>{n.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <button class="icon-btn theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">
+          <Icon name="material-symbols:dark-mode-outline" class="icon t-moon" />
+          <Icon name="material-symbols:light-mode-outline" class="icon t-sun" />
+        </button>
+        <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+          <Icon name="material-symbols:menu" class="icon i-open" />
+          <Icon name="material-symbols:close" class="icon i-close" />
+        </button>
+      </div>
+    </header>
+
+    <main id="main"><slot /></main>
+
+    {!hideNewsletterBand && (
+      <section class="cta-band" aria-labelledby="cta-band-h">
+        <div class="wrap cta-band-in">
+          <div>
+            <h2 id="cta-band-h">"Author through the seasons"</h2>
+            <p>A monthly newsletter with news, writing advice, book recommendations, pet shenanigans, and more.</p>
+          </div>
+          <a class="btn btn-light" href="/newsletter"><Icon name="material-symbols:mail-outline" class="icon" />Sign up</a>
+        </div>
+      </section>
+    )}
+
+    <footer class="site-foot">
+      <div class="wrap foot-grid">
+        <div class="foot-about">
+          <p class="foot-brand">{AUTHOR.name}</p>
+          <p>Author of young adult fantasy. Creator of magical worlds and characters by night.</p>
+          <ul class="socials">
+            {SOCIALS.map((s) => (
+              <li><a href={s.href} target="_blank" rel="noopener" aria-label={`${AUTHOR.name} on ${s.label}`}><Icon name={s.icon} class="icon" /></a></li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Pages</h2>
+          <ul class="foot-list">
+            {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Get in touch</h2>
+          <ul class="foot-list with-icons">
+            <li><Icon name="material-symbols:mail-outline" class="icon" /><a href={`mailto:${AUTHOR.email}`}>{AUTHOR.email}</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="wrap foot-base">
+        <p>© {year} {AUTHOR.name}</p>
+        <ul>
+          {LEGAL.map((l) => <li><a href={l.href} aria-current={l.key === active ? 'page' : undefined}>{l.label}</a></li>)}
+          <li>Website by <a href="https://kru-projects.be" target="_blank" rel="noopener">Kru-Projects</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    {/* Renders nothing until a category that needs consent is added above. */}
+    <CookieBanner policyHref="/cookies" categories={COOKIE_CATEGORIES} />
+
+    <script>
+      import '../scripts/main.js';
+    </script>
+  </body>
+</html>

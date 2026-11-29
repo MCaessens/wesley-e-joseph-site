@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { AUTHOR } from '../data/site';
+---
+<Base
+  title="Cookie policy | Wesley E. Joseph"
+  description="This website of Wesley E. Joseph works without tracking cookies. Read what that means for you."
+  active="cookies"
+>
+  <PageHero title="Cookie policy" />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="legal prose">
+        <p>Last updated: 29 November 2026</p>
+
+        <h2>What are cookies?</h2>
+        <p>Cookies are small text files a website can store on your computer, tablet or phone, for example to remember preferences or to follow visitors around.</p>
+
+        <h2>Which cookies does this website use?</h2>
+        <p>None. {AUTHOR.site} sets no cookies of its own and uses no analytics or advertising services. Fonts, images and scripts are loaded from this website itself. That is also why you see no cookie banner here.</p>
+        <p>If you pick a light or dark theme with the button at the top, your browser remembers that choice locally (in <em>localStorage</em>). That is not a cookie and is never sent to us.</p>
+
+        <h2>Spam check on the newsletter form</h2>
+        <p>The newsletter page uses Cloudflare Turnstile to check that the form is filled in by a person and not by a spam bot. For that, your browser loads a script from Cloudflare on that page, which processes technical data such as your IP address and browser type. The check is needed to protect the form and is not used for advertising or to follow visitors.</p>
+
+        <h2>Links to other services</h2>
+        <p>This website links to Twitch, YouTube, X, Instagram, TikTok, Threads and Beacons. Only when you click such a link do you go to that service's website, where its own cookie and privacy rules apply.</p>
+
+        <h2>Questions?</h2>
+        <p>Questions about this cookie policy? E-mail <a href={`mailto:${AUTHOR.email}`}>{AUTHOR.email}</a>. How your personal data is handled is described in the <a href="/privacy">privacy policy</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>

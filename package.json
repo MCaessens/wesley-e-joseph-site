@@ -1,0 +1,29 @@
+{
+  "name": "wesleyejoseph-com",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "node --test test/sign-up.test.js",
+    "preview:cf": "astro build && wrangler pages dev dist --port 8788"
+  },
+  "dependencies": {
+    "@fontsource/cinzel": "^5.0.0",
+    "@fontsource/cinzel-decorative": "^5.0.0",
+    "@iconify-json/material-symbols": "^1.2.0",
+    "@iconify-json/mdi": "^1.2.0",
+    "@iconify-json/simple-icons": "^1.2.104",
+    "@mcaessens/cookie-consent": "github:MCaessens/cookie-consent#f3ffc79",
+    "astro": "^5.0.0",
+    "astro-icon": "^1.1.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.169.1"
+  }
+}

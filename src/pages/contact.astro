@@ -1,0 +1,39 @@
+---
+import { Icon } from 'astro-icon/components';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { AUTHOR, SOCIALS } from '../data/site';
+---
+<Base
+  title="Contact | Wesley E. Joseph"
+  description="Get in touch with author Wesley E. Joseph at author@wesleyejoseph.com."
+  active="contact"
+>
+  <PageHero title="Contact">
+    <p class="lead">Let's talk! Get in touch with me at <a href={`mailto:${AUTHOR.email}`}>{AUTHOR.email}</a>.</p>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap">
+    <div class="contact-grid">
+      <div class="side-card">
+        <ul class="info-list">
+          <li>
+            <span class="info-ic"><Icon name="material-symbols:mail-outline" class="icon" /></span>
+            <div><h2>E-mail</h2><p><a href={`mailto:${AUTHOR.email}`}>{AUTHOR.email}</a></p></div>
+          </li>
+        </ul>
+        <a class="btn" href={`mailto:${AUTHOR.email}`}><Icon name="material-symbols:send-outline" class="icon" />Send an e-mail</a>
+      </div>
+      <div class="side-card">
+        <h2 class="side-h">Find me online</h2>
+        <ul class="social-list">
+          {SOCIALS.map((s) => (
+            <li><a href={s.href} target="_blank" rel="noopener"><Icon name={s.icon} class="icon" />{s.label}</a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    </div>
+  </section>
+</Base>
